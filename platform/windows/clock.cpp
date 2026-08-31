@@ -48,4 +48,11 @@ float ClockFrequency( void )
 }
 #pragma optimize( "", on )
 
+int getpagesize(void)
+{
+    SYSTEM_INFO system_info;
+    GetSystemInfo(&system_info);
+    return system_info.dwPageSize;
+}
+
 #endif // WIN32

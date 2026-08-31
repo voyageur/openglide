@@ -17,9 +17,10 @@
 #include <windows.h>
 #include <io.h>
 
-#define max(x,y) ((x) < (y) ? (y) : (x))
-
+#if !defined(FASTCALL)
 #define FASTCALL __fastcall
+#endif
+#define max(x,y) ((x) < (y) ? (y) : (x))
 
 #define VARARGDECL(t) t _cdecl
 typedef int (__stdcall *ExtFn)();
@@ -30,6 +31,8 @@ typedef unsigned __int64 FxU64;
 typedef int FxI;
 typedef unsigned int FxU;
 #endif
+
+int getpagesize(void);
 
 #endif
 
